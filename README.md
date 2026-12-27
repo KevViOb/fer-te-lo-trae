@@ -3,8 +3,8 @@
 Aplicación de facturación, cotización y cuentas por cobrar para un negocio pequeño. Funciona en **Windows y Android** desde
 una sola base de código, **sin conexión a internet**, con base de datos embebida y sincronización directa entre equipos.
 
-**Encargo de un cliente real, no un trabajo de curso.** Fui el único responsable, de principio a fin: requisitos con el cliente,
-diseño, arquitectura, desarrollo, pruebas, instaladores y manual de uso.
+**Proyecto freelance para un cliente real, entregado y en uso en su negocio.** Fui el único responsable, de principio a fin:
+requisitos con el cliente, diseño, arquitectura, desarrollo asistido por IA (Claude Code), pruebas, instaladores y manual de uso.
 
 [Summary in English](#summary-in-english)
 
@@ -143,8 +143,9 @@ flutter run -d windows
 
 ## Summary in English
 
-**Offline-first invoicing app for a real client**, running on Windows and Android from a single Flutter codebase. I was solely
-responsible for it end to end: requirements with the client, design, architecture, development, testing, installers and user manual.
+**Freelance project for a real client, delivered and in use at their business.** Offline-first invoicing app running on Windows
+and Android from a single Flutter codebase. I was solely responsible for it end to end: requirements with the client, design,
+architecture, AI-assisted development (Claude Code), testing, installers and user manual.
 
 - **Invoice offline on several devices** without ever repeating a number: each device owns its own numbering block.
 - **Device-to-device sync** over the local network, with no server, encrypted, and with explicit rules for conflicts.
