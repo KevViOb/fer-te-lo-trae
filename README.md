@@ -3,6 +3,11 @@
 Aplicación de facturación, cotización y cuentas por cobrar para un negocio pequeño. Funciona en **Windows y Android** desde
 una sola base de código, **sin conexión a internet**, con base de datos embebida y sincronización directa entre equipos.
 
+**Encargo de un cliente real, no un trabajo de curso.** Fui el único responsable, de principio a fin: requisitos con el cliente,
+diseño, arquitectura, desarrollo, pruebas, instaladores y manual de uso.
+
+[Summary in English](#summary-in-english)
+
 `Flutter` · `Dart` · `SQLite` · `Arquitectura hexagonal` · `4 364 pruebas automáticas`
 
 ![Pantalla de inicio en la computadora](docs/capturas/inicio-computadora.png)
@@ -51,6 +56,21 @@ La suma de las líneas impresas siempre da el total impreso.
 
 ---
 
+## Seguridad
+
+| Qué se protege | Cómo |
+|---|---|
+| Contraseñas | Se guarda solo su derivación con PBKDF2 y sal propia; varios intentos fallidos obligan a esperar |
+| Permisos | Dos roles, y cada acción se autoriza en el caso de uso, no en la pantalla |
+| Acciones delicadas | Anular, corregir o ver el cierre piden confirmar la identidad con huella, rostro, PIN o contraseña |
+| Respaldos | Cifrados con AES-256-GCM: si alguien los altera, no se abren |
+| Sincronización | Los equipos se emparejan con un código de un solo uso, que no viaja por la red, y los datos del negocio pasan cifrados |
+| Rastro | Bitácora de quién hizo qué y cuándo |
+
+Algunas de estas reglas tienen una prueba de arquitectura que falla si alguien las rompe.
+
+---
+
 ## Arquitectura
 
 ![Arquitectura hexagonal](docs/diagramas/arquitectura-hexagonal.png)
@@ -89,7 +109,6 @@ No está solo escrito: `test/arquitectura/regla_de_dependencia_test.dart` recorr
 | [Arquitectura hexagonal](docs/diagramas/arquitectura-hexagonal.png) | Núcleo, puertos y adaptadores |
 
 Los diagramas son del diseño inicial; el código es la versión final. Los códigos que muestran (RF, HU, TD) remiten a la
-documentación interna del proyecto, que no se publica. Los códigos que muestran (RF, HU, TD) remiten a la
 documentación interna del proyecto, que no se publica.
 
 ---
@@ -119,6 +138,21 @@ flutter pub get
 flutter test --concurrency=4
 flutter run -d windows
 ```
+
+---
+
+## Summary in English
+
+**Offline-first invoicing app for a real client**, running on Windows and Android from a single Flutter codebase. I was solely
+responsible for it end to end: requirements with the client, design, architecture, development, testing, installers and user manual.
+
+- **Invoice offline on several devices** without ever repeating a number: each device owns its own numbering block.
+- **Device-to-device sync** over the local network, with no server, encrypted, and with explicit rules for conflicts.
+- **Hexagonal architecture**, with automated tests that fail if the dependency rule is broken.
+- **Security:** encrypted backups (AES-256-GCM), role-based access, identity confirmation for sensitive actions and an audit log.
+- **4,364 automated tests** in this repository; 97.5% code coverage, measured on the original project.
+
+`Flutter` · `Dart` · `SQLite` · `Hexagonal architecture`
 
 ---
 
